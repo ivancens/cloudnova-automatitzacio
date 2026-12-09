@@ -1,0 +1,13 @@
+# /etc/systemd/system/cloudnova-usuaris.service
+# CloudNova - Setmana 3: sincronitza els comptes amb la llista d'empleats.
+# És l'única tasca que s'executa com a root, perquè crear i esborrar usuaris
+# ho requereix. Per compensar-ho, l'script i la llista només els pot
+# modificar root, i l'script no toca cap compte fora del grup cloudnova-empleats.
+[Unit]
+Description=CloudNova - Sincronització diària dels comptes d'empleats
+
+[Service]
+Type=oneshot
+ExecStart=/opt/cloudnova/scripts/gestio_usuaris.sh sync /etc/cloudnova/empleats.csv
+NoNewPrivileges=true
+PrivateTmp=true

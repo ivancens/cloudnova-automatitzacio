@@ -1,0 +1,12 @@
+# /etc/systemd/system/cloudnova-usuaris.timer
+# CloudNova - Setmana 3: sincronització de comptes cada dia a les 07:00,
+# abans que comenci la jornada.
+[Unit]
+Description=CloudNova - Sincronització de comptes cada dia a les 07:00
+
+[Timer]
+OnCalendar=*-*-* 07:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+# /etc/systemd/system/hello-cloudnova.service
+# CloudNova - Setmana 1: servei que executa el script una vegada.
+# L'activa hello-cloudnova.timer cada 5 minuts.
+[Unit]
+Description=CloudNova - Hello CloudNova (tasca de prova)
+
+[Service]
+Type=oneshot
+User=svc-cloudnova
+Group=svc-cloudnova
+ExecStart=/opt/cloudnova/scripts/hello_cloudnova.sh systemd
+
+# --- Enduriment (mínim privilegi) ---
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/cloudnova
+ProtectHome=true
+PrivateTmp=true

@@ -1,0 +1,13 @@
+# /etc/systemd/system/hello-cloudnova.timer
+# CloudNova - Setmana 1: activa hello-cloudnova.service cada 5 minuts.
+[Unit]
+Description=CloudNova - Hello CloudNova cada 5 minuts
+
+[Timer]
+OnCalendar=*:0/5
+AccuracySec=1s
+# Si la màquina estava apagada a l'hora prevista, s'executa en arrencar.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

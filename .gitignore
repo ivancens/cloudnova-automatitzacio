@@ -1,0 +1,12 @@
+# Mai pujar secrets al repositori
+*.key
+*.pem
+id_*
+!id_*.pub
+.env
+*.secret
+token*.txt
+
+# Logs reals de les màquines (al repo només hi van exemples a docs/evidencies)
+*.log
+!docs/evidencies/*.log

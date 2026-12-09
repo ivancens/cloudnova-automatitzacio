@@ -1,0 +1,6 @@
+# Els fitxers de Linux sempre amb salts de línia LF (si no, bash i cron fallen)
+*.sh                 text eol=lf
+linux/**             text eol=lf
+# Els de Windows, amb CRLF
+*.ps1                text eol=crlf
+*.xml                text eol=crlf

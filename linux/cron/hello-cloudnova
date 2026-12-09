@@ -1,0 +1,9 @@
+# /etc/cron.d/hello-cloudnova
+# CloudNova - Setmana 1: "Hello CloudNova!" cada 5 minuts.
+# La 6a columna és l'usuari que l'executa: svc-cloudnova (sense shell ni
+# privilegis), no root.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# m    h  dia mes dsetm  usuari         ordre
+*/5    *  *   *   *      svc-cloudnova  /opt/cloudnova/scripts/hello_cloudnova.sh cron

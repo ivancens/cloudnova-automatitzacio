@@ -1,0 +1,11 @@
+# /etc/logrotate.d/cloudnova
+# Rotació setmanal dels logs de CloudNova: es guarden 4 setmanes comprimides.
+/var/log/cloudnova/*.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    create 0640 svc-cloudnova svc-cloudnova
+    su svc-cloudnova svc-cloudnova
+}

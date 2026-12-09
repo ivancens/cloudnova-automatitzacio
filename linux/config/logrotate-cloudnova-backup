@@ -1,0 +1,11 @@
+# /etc/logrotate.d/cloudnova-backup
+# Log de còpies: rotació mensual, es guarden 6 mesos comprimits.
+/var/log/cloudnova-backup/backup.log {
+    monthly
+    rotate 6
+    compress
+    missingok
+    notifempty
+    create 0640 svc-backup svc-backup
+    su svc-backup svc-backup
+}

@@ -1,0 +1,20 @@
+# /etc/systemd/system/cloudnova-backup.service
+# CloudNova - Setmana 2: còpia de seguretat de /srv/cloudnova/dades a GitHub.
+[Unit]
+Description=CloudNova - Còpia de seguretat diària a GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=svc-backup
+Group=svc-backup
+ExecStart=/opt/cloudnova/scripts/backup_cloudnova.sh
+TimeoutStartSec=15min
+
+# --- Enduriment (mínim privilegi) ---
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/cloudnova-backup /var/log/cloudnova-backup
+ProtectHome=true
+PrivateTmp=true

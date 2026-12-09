@@ -1,0 +1,13 @@
+# /etc/systemd/system/cloudnova-backup.timer
+# CloudNova - Setmana 2: còpia diària a les 02:00.
+[Unit]
+Description=CloudNova - Còpia de seguretat cada dia a les 02:00
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+AccuracySec=1min
+# Si el servidor estava apagat a les 02:00, la còpia es fa en arrencar.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

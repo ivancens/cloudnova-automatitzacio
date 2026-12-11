@@ -35,6 +35,19 @@ trap 'error $LINENO' ERR
 
 log INFO "Inici de la còpia de ${ORIGEN}"
 
+# Quan la còpia es recupera en arrencar (Persistent=true), la xarxa pot no estar
+# a punt encara: s'espera fins a 5 minuts que GitHub respongui.
+for intent in {1..10}; do
+    git ls-remote -q "${REMOT}" HEAD >/dev/null 2>&1 && break
+    if [[ ${intent} -eq 10 ]]; then
+        log ERROR "Sense connexió amb GitHub després de 5 minuts"
+        logger -p user.err -t cloudnova-backup "ERROR: sense connexió amb GitHub"
+        exit 1
+    fi
+    log INFO "GitHub encara no respon (intent ${intent}/10), es torna a provar en 30 s"
+    sleep 30
+done
+
 # Primera execució: es clona el repositori de còpies
 if [[ ! -d "${REPO_DIR}/.git" ]]; then
     git clone -q "${REMOT}" "${REPO_DIR}"
